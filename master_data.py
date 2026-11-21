@@ -8,7 +8,7 @@ def stable(text, n):
 
 # customer attributes
 gender_list = ["Male", "Female"]
-age_groups = ["0–17", "18–25", "26–35", "36–45", "46–50", "51–55", "55+"]
+age_groups = ["0-17", "18-25", "26-35", "36-45", "46-50", "51-55", "55+"]
 occupations = ["Student", "Engineer", "Teacher", "Executive", "Clerk",
                "Healthcare", "Retail", "Homemaker", "Artist", "Other"]
 city_categories = ["A", "B", "C"]

@@ -20,7 +20,7 @@ def load_online_periodic_sales(df):
     # online sales data
     print("Generating online sales CSV...")
     online_sales = df[df["sales_mode"] == "Online"][
-        ["transaction_id", "customer_id", "product_id", "quantity",
+        ["sales_key","transaction_id", "customer_id", "product_id", "quantity",
         "unit_price", "event_time", "sales_mode"]
     ]
     online_sales.to_csv("data/online_sales_stream.csv", index=False)
@@ -35,11 +35,11 @@ def load_online_periodic_sales(df):
         periodic_sales.index, 48, labels=False
     )
 
-    periodic_sales["released"] = 0
+    
 
     periodic_sales = periodic_sales[
-        ["transaction_id", "customer_id", "product_id", "quantity",
-        "unit_price", "event_time", "sales_mode", "released_hour", "released"]
+        ["sales_key","transaction_id", "customer_id", "product_id", "quantity",
+        "unit_price", "event_time", "sales_mode", "released_hour"]
     ]
 
     # load data into the reatial_db table (periodic_sales_data)
@@ -49,9 +49,9 @@ def load_online_periodic_sales(df):
     cursor.execute("TRUNCATE TABLE periodic_sales_data")
     query = """
     INSERT INTO periodic_sales_data
-    (transaction_id, customer_id, product_id, quantity, unit_price,
-    event_time, sales_mode, released_hour, released)
-    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+    (sales_key, transaction_id, customer_id, product_id, quantity, unit_price,
+    event_time, sales_mode, released_hour)
+    VALUES (%s,%s, %s, %s, %s, %s, %s, %s, %s)
     """
 
     data = list(periodic_sales.itertuples(index=False, name=None))
@@ -62,3 +62,7 @@ def load_online_periodic_sales(df):
     cursor.close()
     conn.close()
     print("load_online_periodic_sales completed.")
+
+
+df = pd.read_csv("data/cleaned_data.csv")
+load_online_periodic_sales(df)

@@ -25,7 +25,7 @@ hour and then loaded into the DW. </li>
 ## Prerequisites
 
 - **Python**: 3.9+ installed
-- **MySQL Server**: 8.0+ running locally or remotely
+- **MySQL Server**: 8.0+ running locally 
 - Required Python packages:
   ```bash
   pip install pandas mysql-connector-python openpyxl
@@ -35,32 +35,7 @@ hour and then loaded into the DW. </li>
 
 ## System Overview & Architecture
 
-```
-Raw Transactional Data (Online Retail.xlsx / cleaned_data.csv)
-                      │
-                      ▼
-           Data Cleaning & Partitioning
-           ┌──────────┴──────────┐
-           ▼                     ▼
-  Online Sales Stream     Periodic Staging
-(online_sales_stream.csv) (periodic_sales_data table)
-           │                     │ (hourly release)
-           └──────────┬──────────┘
-                      ▼
-            Stream Buffer (Queue)
-             (Capacity: 1000)
-                      │
-                      ▼
-                 MESHJOIN ◄────── Customer & Product Master Data
-            (Multi-hash Table)    (Disk partitions, 500 tuples/page)
-                      │
-                      ▼
-            Staging & Consolidation
-            (Sale = Quantity × Price)
-                      │
-                      ▼
-            Star Schema Warehouse (retail_db)
-```
+![System architecture](docs/architecture.png)
 
 ---
 
